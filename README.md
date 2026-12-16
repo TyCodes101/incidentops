@@ -1,8 +1,14 @@
 # IncidentOps
 
-**Security incidents, under control.** A full-stack workspace for reporting, triage, investigation, and accountable resolution. Portfolio software using fictional demonstration data; not a live intrusion detector or an audited commercial SOC product.
+Review login activity, assign cases, and track an investigation through resolution. The React dashboard and FastAPI backend use fictional records in the public demo.
 
-## Implemented
+[Open the interactive demo](https://incidentops-public-demo.vercel.app/) · [Read the case study](https://tylercox.dev/work/incidentops) · [Architecture](#architecture)
+
+## Try it
+
+Open a case in the queue and inspect its notes and history. To see how a case starts, use the CSV analyzer with sample login events. It flags five or more failed logins for one account within ten minutes. An analyst decides whether to open an incident.
+
+## Features
 
 - React/TypeScript dashboard with persisted status counts, severity distribution and clickable filters, reporting trend, recent cases and actor-attributed activity.
 - Server-backed search, status/severity/category filters, sorting and bounded pagination. Case details with editable summary, status/severity, admin assignment, notes, resolution/reopening confirmation, chronological history.
@@ -161,9 +167,3 @@ Source: [TyCodes101/incidentops](https://github.com/TyCodes101/incidentops). Cha
 - The overview trend shows seven UTC calendar dates, including zero-report dates; severity distribution includes resolved cases. Details retain complete history.
 - Data refreshes after local mutations; no WebSocket push. Edits use last-write-wins.
 - Audit is immutable through the API, not tamper-evident against database administrators. Nginx supplies ingress body limits and CSP.
-
-## Truthful resume bullets
-
-- Built a React/TypeScript and FastAPI incident workspace with SQLAlchemy persistence, searchable paginated queues, analyst assignment, notes, and database-derived metrics.
-- Implemented Argon2 passwords, hashed server-side sessions, cookie/CSRF controls, and backend role enforcement with automated authentication and workflow tests.
-- Added incremental Alembic migrations and a validated CSV login-pattern analyzer; verified real PostgreSQL Compose workflows, session/data persistence across container restarts, and backup restoration in isolated GitHub Actions.
