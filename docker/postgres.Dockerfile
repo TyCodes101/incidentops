@@ -1,6 +1,6 @@
 # Rebuild the unchanged upstream helper with a patched Go toolchain. The
 # PostgreSQL entrypoint, major version and existing data directory stay intact.
-FROM golang:1.27.2-alpine AS gosu
+FROM golang:1.27.5-alpine AS gosu
 RUN apk add --no-cache git
 WORKDIR /src
 RUN git init . && git remote add origin https://github.com/tianon/gosu.git \

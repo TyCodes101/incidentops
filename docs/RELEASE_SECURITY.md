@@ -41,7 +41,9 @@ The scoped Git history scan checks token/private-key signatures and sensitive pa
 
 ## Container remediation
 
-The first full scan blocked release on CVE-2025-68121 in PostgreSQL's `gosu` binary (Go 1.24.6). `docker/postgres.Dockerfile` rebuilds the unchanged upstream 1.19 source at commit `6456aaa0f3c854d199d0f037f068eb97515b7513` with Go 1.27.2, then replaces only that helper in the PostgreSQL 16 image. PostgreSQL's entrypoint, volume path and major version are preserved. Alpine packages are upgraded in the database and unprivileged web images. [Verification run](https://github.com/TyCodes101/incidentops/actions/runs/39077651627) reported zero high/critical findings for both images.
+The first full scan blocked release on CVE-2025-68121 in PostgreSQL's `gosu` binary (Go 1.24.6). `docker/postgres.Dockerfile` rebuilt the unchanged upstream 1.19 source at commit `6456aaa0f3c854d199d0f037f068eb97515b7513` with Go 1.27.2, then replaced only that helper in the PostgreSQL 16 image. PostgreSQL's entrypoint, volume path and major version are preserved. Alpine packages are upgraded in the database and unprivileged web images. [Verification run](https://github.com/TyCodes101/incidentops/actions/runs/39077651627) reported zero high/critical findings for both images.
+
+The current database build uses Go 1.27.5 for the same pinned gosu source. The web image uses the official Nginx 1.30.9 Alpine slim build. Its master and worker processes run as the nginx user with the PID in /tmp and writable cache files under /var/cache/nginx. Check the CI reports for the specific commit before release.
 
 That run also reported 44 high-severity Debian OS package occurrences in the API image, with no fixed package versions offered (util-linux, acl, ncurses, systemd libraries and perl). The API image was subsequently changed to Python 3.12 Alpine to remove that unnecessary package surface; the final release evidence must confirm the resulting scan and complete API behavior. No vulnerability exclusion or suppression was introduced.
 
