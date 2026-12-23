@@ -2,6 +2,12 @@
 
 **Security incidents, under control.** A full-stack workspace for reporting, triage, investigation, and accountable resolution. Portfolio software using fictional demonstration data; not a live intrusion detector or an audited commercial SOC product.
 
+[Try the public demo](https://incidentops-public-demo.vercel.app/) · [Read the case study](https://tylercox.dev/work/incidentops)
+
+**Verification result:** [The PostgreSQL integration run](https://github.com/TyCodes101/incidentops/actions/runs/39076252169) passed database migrations, container restart persistence, backup restoration, and a browser walkthrough.
+
+![IncidentOps dashboard showing the incident queue and severity breakdown](docs/screenshots/after/dashboard-desktop.png)
+
 ## Implemented
 
 - React/TypeScript dashboard with persisted status counts, severity distribution and clickable filters, reporting trend, recent cases and actor-attributed activity.
@@ -11,8 +17,6 @@
 - Incremental Alembic migrations preserving starter incidents. SQLite development/tests and PostgreSQL container configuration.
 - Authorized example CSV analysis: five failures in a rolling ten-minute window, success-after-failures indicator, validation and flag-to-incident workflow. A flag is not proof of intrusion.
 - Backend and frontend interaction tests, Ruff, ESLint, TypeScript, production build, Dockerfiles and GitHub Actions configuration.
-
-![Dashboard](docs/screenshots/after/dashboard-desktop.png)
 
 The approved StyleSeed redesign uses a compact case workbench, persistent case URLs, a mobile navigation drawer, locally bundled Inter, and shared semantic tokens. See [redesign details and screenshot comparisons](docs/REDESIGN.md) and [StyleSeed review and limitations](docs/STYLESEED_REVIEW.md).
 
